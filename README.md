@@ -7,7 +7,8 @@
 前置：.NET 10 SDK。当前电脑已安装。
 
 ```powershell
-cd <本仓库所在目录>\物流系统
+git clone https://github.com/OCE-MTXF/mcseo-logistics.git
+cd mcseo-logistics
 powershell -ExecutionPolicy Bypass -File .\启动系统.ps1
 ```
 
@@ -76,7 +77,7 @@ cd 游戏服务器解析/fabric-mod
 build/libs/senyu-logistics-fabric-1.0.0.jar
 ```
 
-已构建的发布副本：[artifacts/Logistics-FabricMod-1.0.0.zip](artifacts/Logistics-FabricMod-1.0.0.zip)（含本 Mod jar、Carpet 1.4.194 兼容 jar、配置示例、README、验证记录）。
+已构建的发布副本见 [Releases v1.0.0](https://github.com/OCE-MTXF/mcseo-logistics/releases/tag/v1.0.0) 中的 `Logistics-FabricMod-1.0.0.zip`（含本 Mod jar、Carpet 1.4.194 兼容 jar、配置示例、README、验证记录）；也可用上一节命令从源码构建。
 
 安装到 Fabric 服务端 `mods/` 后，首次启动生成 `config/senyu-logistics.json`。通过该配置：
 
@@ -86,13 +87,13 @@ build/libs/senyu-logistics-fabric-1.0.0.jar
 - 同一容器出现多种物品时写入 `hasDifferentItems: true`，后端自动生成该坐标的 `container_mixed_items` 告警；
 - `botEnabled=true` 时轮询云后端 Bot 任务，使用 Carpet 假人执行“木桶取货 → 指定容器卸货”，并回传 `completed/failed`。
 
-假人功能需要额外安装 Carpet Mod（验证版本 `1.4.194`，Minecraft `1.21.11`）；从 Modrinth 或本项目 `artifacts/fabric-mod` 获取。假人寻路为自研 A*，固定 Y 平面、四方向、不跳跃、不上下方块；源/目标站立高度不同会直接报错。
+假人功能需要额外安装 Carpet Mod（验证版本 `1.4.194`，Minecraft `1.21.11`）；从 Modrinth 或 Releases 包内获取。假人寻路为自研 A*，固定 Y 平面、四方向、不跳跃、不上下方块；源/目标站立高度不同会直接报错。
 
 命令：`/senyu scan`、`/senyu scan channel-1`、`/senyu status`、`/senyu reload`。
 
 ### 在真实服务端联调（本地复现步骤）
 
-1. 把 `senyu-logistics-fabric-1.0.0.jar` 与本仓库 `artifacts/fabric-mod/fabric-carpet-1.21.11-1.4.194.jar` 一起放入服务端 `mods/`；
+1. 把 `senyu-logistics-fabric-1.0.0.jar` 与 Releases 包内的 `fabric-carpet-1.21.11-1.4.194.jar` 一起放入服务端 `mods/`；
 2. `server.properties` 建议：`online-mode=false`、`enable-rcon=true`、`rcon.port=25575`、`rcon.password=logistics123`、`spawn-protection=0`、`max-tick-time=-1`，**并设置 `pause-when-empty-seconds=0`** —— 1.21 服务端无人时会自动暂停 tick，暂停后 Mod 不再轮询假人任务，申请会停在「已下发」；
 3. `run\config\senyu-logistics.json` 填 `apiBaseUrl`（本机为 `http://127.0.0.1:8787`）、`gameKey`、`botToken`、`fakePlayerSpawn` 与扫描区域（`containerTypes` 用 `minecraft:barrel`）；
 4. 启动服务端后可用 `node tools/rcon.mjs "命令"` 快速造景与验证，例如：
@@ -130,7 +131,7 @@ cd 网页后端/deploy/linux
 ./publish.sh
 ```
 
-上传 `artifacts/mc-logistics-linux.tar.gz` 到 Linux 服务器，执行：
+上传发布包 `mc-logistics-linux.tar.gz`（从 [Releases](https://github.com/OCE-MTXF/mcseo-logistics/releases/tag/v1.0.0) 下载，或在本地运行上面的 publish.sh 生成，产物默认位于仓库根的 `artifacts/`）到 Linux 服务器，执行：
 
 ```bash
 mkdir -p /tmp/mc-logistics
@@ -145,10 +146,22 @@ ADMIN_PASSWORD='请替换' bash install.sh
 
 远程部署：`部署到服务器.ps1` 通过 SSH 上传并安装；目标主机用 `-ServerHost` 传入，仓库内默认值是占位地址 `your-server.example.com`，使用前请替换为自己的服务器。
 
+## 发布包（GitHub Releases）
+
+二进制与自包含部署包不进入 Git 仓库（体积大、可重建），统一放在 [Releases v1.0.0](https://github.com/OCE-MTXF/mcseo-logistics/releases/tag/v1.0.0)：
+
+| 文件 | 说明 |
+| --- | --- |
+| `Logistics-FabricMod-1.0.0.zip` | Fabric 服务端 Mod + Carpet 1.4.194 + 配置示例 + 验证记录 |
+| `mc-logistics-linux.tar.gz` | Linux x64 自包含发布包（api / queue / bot-simulator / 前端静态资源 / systemd / Nginx / install.sh） |
+| `SHA256SUMS.txt` | 以上文件的 SHA256 校验和 |
+
+源码克隆后可直接构建：后端 `dotnet build LogisticsSystem.slnx -c Release`，Mod 见上文「Fabric 服务端 Mod」。
+
 ## 目录结构
 
 ```text
-物流系统/
+mcseo-logistics/                （仓库根目录，即本工程原名「物流系统」）
   物流系统.slnx / global.json / Directory.Build.props
   启动系统.ps1 / 停止系统.ps1 / 运行端到端演示.ps1 / 运行界面测试.ps1
   tools/ui-smoke.mjs             无头浏览器 + CDP 界面冒烟测试
