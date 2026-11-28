@@ -1,0 +1,55 @@
+{
+  "serverId": "demo-server",
+  "serverKey": "demo-game-key-2026",
+  "apiBaseUrl": "http://127.0.0.1:8787",
+  "autoScan": true,
+  "scanOnStartup": true,
+  "scanIntervalSeconds": 60,
+  "maxVolume": 500000,
+  "requestTimeoutSeconds": 20,
+  "botEnabled": true,
+  "botToken": "demo-bot-token-2026",
+  "botPollIntervalSeconds": 2,
+  "fakePlayerNamePrefix": "mcseo",
+  "fakePlayerSpawn": null,
+  "maxPathNodes": 50000,
+  "note": "通道可任意增加；每个通道的 regions 可填写任意多组坐标，from/to 为闭合长方体两个对角。botEnabled=true 时需要安装 Carpet Mod。",
+  "channels": [
+    {
+      "channelId": "channel-1",
+      "displayName": "全物品通道 1",
+      "enabled": true,
+      "dimension": "minecraft:overworld",
+      "containerTypes": ["minecraft:barrel"],
+      "regions": [
+        { "name": "区域 1", "enabled": true, "from": [0, 0, 0], "to": [50, 10, 10] },
+        { "name": "区域 2（预留）", "enabled": false, "from": [0, 0, 0], "to": [0, 0, 0] },
+        { "name": "区域 3（预留）", "enabled": false, "from": [0, 0, 0], "to": [0, 0, 0] }
+      ]
+    },
+    {
+      "channelId": "channel-2",
+      "displayName": "全物品通道 2",
+      "enabled": true,
+      "dimension": "minecraft:overworld",
+      "containerTypes": ["minecraft:barrel"],
+      "regions": [
+        { "name": "区域 1", "enabled": true, "from": [100, 0, 0], "to": [150, 10, 10] },
+        { "name": "区域 2（预留）", "enabled": false, "from": [0, 0, 0], "to": [0, 0, 0] },
+        { "name": "区域 3（预留）", "enabled": false, "from": [0, 0, 0], "to": [0, 0, 0] }
+      ]
+    },
+    {
+      "channelId": "channel-3",
+      "displayName": "全物品通道 3",
+      "enabled": true,
+      "dimension": "minecraft:overworld",
+      "containerTypes": ["minecraft:barrel"],
+      "regions": [
+        { "name": "区域 1", "enabled": true, "from": [200, 0, 0], "to": [250, 10, 10] },
+        { "name": "区域 2（预留）", "enabled": false, "from": [0, 0, 0], "to": [0, 0, 0] },
+        { "name": "区域 3（预留）", "enabled": false, "from": [0, 0, 0], "to": [0, 0, 0] }
+      ]
+    }
+  ]
+}

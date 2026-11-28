@@ -1,0 +1,17 @@
+<Solution>
+  <Folder Name="/网页后端/" />
+  <Folder Name="/网页后端/src/">
+    <Project Path="网页后端/src/Logistics.Api/Logistics.Api.csproj" />
+    <Project Path="网页后端/src/Logistics.BotSimulator/Logistics.BotSimulator.csproj" />
+    <Project Path="网页后端/src/Logistics.Contracts/Logistics.Contracts.csproj" />
+    <Project Path="网页后端/src/Logistics.QueueBroker/Logistics.QueueBroker.csproj" />
+  </Folder>
+  <Folder Name="/网页后端/tests/">
+    <Project Path="网页后端/tests/Logistics.E2E/Logistics.E2E.csproj" />
+    <Project Path="网页后端/tests/Logistics.Tests/Logistics.Tests.csproj" />
+  </Folder>
+  <Folder Name="/网页后端/tools/" />
+  <Folder Name="/网页后端/tools/ItemCatalogBuilder/">
+    <Project Path="网页后端/tools/ItemCatalogBuilder/Logistics.ItemCatalogBuilder.csproj" />
+  </Folder>
+</Solution>

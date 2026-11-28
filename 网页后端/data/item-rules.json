@@ -1,0 +1,15 @@
+{
+  "sourceUrl": "https://zh.minecraft.wiki/w/Java版数据值/物品ID",
+  "linkedBlockIdPage": "https://zh.minecraft.wiki/w/Java版数据值/方块ID",
+  "protectedAllow": ["end_portal_frame"],
+  "exactDeny": [
+    "air", "cave_air", "void_air", "barrier", "light", "structure_void", "structure_block", "jigsaw",
+    "command_block", "chain_command_block", "repeating_command_block", "command_block_minecart",
+    "debug_stick", "knowledge_book", "spawner", "bedrock", "reinforced_deepslate", "budding_amethyst",
+    "trial_spawner", "vault", "petrified_oak_slab", "player_head", "end_portal", "nether_portal",
+    "end_gateway", "fire", "soul_fire", "moving_piston", "bubble_column", "piston_head"
+  ],
+  "prefixDeny": ["infested_", "potted_"],
+  "suffixDeny": ["_spawn_egg", "_wall_sign", "_wall_hanging_sign", "_wall_banner", "_wall_fan", "_wall_head"],
+  "notes": "以官方 Java 版物品ID页为准，并合并该页声明的方块ID关联表；所有规则可由后台白名单/黑名单复核，end_portal_frame 为需求指定的受保护例外。"
+}

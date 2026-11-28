@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "senyu-logistics",
+  "version": "${version}",
+  "name": "mcseo全物品物流系统 Fabric Bridge",
+  "description": "mcseo全物品物流系统 Fabric 服务端桥：区域扫描、Carpet 假人搬运与云端任务执行。",
+  "authors": [
+    "mcseo"
+  ],
+  "license": "MIT",
+  "icon": "assets/senyu-logistics/icon.png",
+  "environment": "server",
+  "entrypoints": {
+    "main": [
+      "com.senyu.logistics.SenyuLogistics"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  },
+  "suggests": {
+    "carpet": ">=1.4.0"
+  }
+}

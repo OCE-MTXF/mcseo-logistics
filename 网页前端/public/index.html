@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#0c231b">
+  <meta name="description" content="mcseo全物品物流系统 · Minecraft 在线物品物流预定系统">
+  <title>mcseo全物品物流系统 · Minecraft 物品预定</title>
+  <link rel="stylesheet" href="/assets/app.css">
+</head>
+<body class="applicant-body">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="mcseo全物品物流系统首页">
+        <span class="brand-mark" aria-hidden="true">
+          <span class="cube">
+            <span class="cube-face cube-top"></span>
+            <span class="cube-face cube-left"></span>
+            <span class="cube-face cube-right"></span>
+          </span>
+        </span>
+        <span class="brand-text">
+          <strong>mcseo全物品物流系统</strong>
+          <small>MCSEO Item Logistics</small>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="主导航">
+        <a href="#catalogSection" class="active">物品预定</a>
+        <a href="#myApplications">我的申请</a>
+        <a href="/admin" class="admin-link">管理入口</a>
+      </nav>
+
+      <div class="header-meta" aria-label="系统状态">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span>物流网络运行中</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container hero-wrap">
+      <section class="hero" aria-labelledby="heroTitle">
+        <div class="hero-copy">
+          <span class="eyebrow">BLOCK BY BLOCK · 全链路可追溯</span>
+          <h1 id="heroTitle">把需要的物品，<br><em>稳妥送到手边。</em></h1>
+          <p class="hero-lead">
+            从物品目录发起预定，到管理员审批、执行配送与异常回收，
+            每一步都有清晰状态与完整记录。无需离开游戏，也能掌握物品去向。
+          </p>
+          <div class="hero-pipeline" aria-label="物流流程">
+            <span><i aria-hidden="true"></i>提交预定</span>
+            <span><i aria-hidden="true"></i>管理员审批</span>
+            <span><i aria-hidden="true"></i>执行配送</span>
+            <span><i aria-hidden="true"></i>确认送达</span>
+          </div>
+        </div>
+
+        <aside class="hero-board" aria-label="目录与申请概览">
+          <div class="hero-board-head">
+            <span>物流网络概览</span>
+            <span class="live"><span class="pulse-dot" aria-hidden="true"></span> LIVE</span>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <strong id="heroItemCount">--</strong>
+              <span>目录物品</span>
+            </div>
+            <div class="hero-stat">
+              <strong id="heroCategoryCount">--</strong>
+              <span>物品分类</span>
+            </div>
+            <div class="hero-stat">
+              <strong id="heroActiveCount">--</strong>
+              <span>进行中申请</span>
+            </div>
+          </div>
+          <p class="hero-legend">
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M8 1.8 13.8 5v6L8 14.2 2.2 11V5L8 1.8Z" stroke="currentColor" stroke-width="1.1"/>
+              <path d="M2.5 5.2 8 8.4l5.5-3.2M8 8.4v5.4" stroke="currentColor" stroke-width="1.1"/>
+            </svg>
+            每一次移动都会被记录。请在提交前确认源容器、目标地点与目标方块准确无误。
+          </p>
+        </aside>
+      </section>
+    </div>
+
+    <section class="container workspace-grid" id="catalogSection" aria-label="物品目录与申请表单">
+      <div class="catalog-panel surface">
+        <div class="panel-title-row">
+          <div>
+            <span class="panel-kicker">ITEM CATALOG / 物品目录</span>
+            <h2 class="panel-title">选择你需要的物品</h2>
+            <p class="panel-subtitle">搜索名称或命名空间 ID，点击卡片即可带入申请表单。</p>
+          </div>
+          <span class="count-chip"><strong id="itemCount">--</strong> 件</span>
+        </div>
+
+        <div class="catalog-toolbar">
+          <div class="input-with-icon">
+            <svg class="search-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <circle cx="8.5" cy="8.5" r="5.3" stroke="currentColor" stroke-width="1.5"/>
+              <path d="m12.5 12.5 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            <input id="itemSearch" class="input" type="search" placeholder="搜索物品名称 / namespace ID…" autocomplete="off" aria-label="搜索物品">
+          </div>
+          <div id="categoryChips" class="category-chips" role="group" aria-label="按分类筛选"></div>
+        </div>
+
+        <div class="catalog-meta">
+          <span id="catalogSummary">正在读取物品目录…</span>
+          <span id="catalogSource" class="mono"></span>
+        </div>
+
+        <div id="catalogLoading" class="skeleton-grid" aria-label="正在加载物品">
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+        </div>
+        <div id="itemGrid" class="item-grid" aria-live="polite" hidden></div>
+        <div id="catalogEmpty" class="empty-state" hidden>
+          <span class="empty-icon" aria-hidden="true">◇</span>
+          <strong>没有找到匹配的物品</strong>
+          <p>试试更短的关键词，或切换到全部分类。</p>
+        </div>
+        <div class="load-more-wrap">
+          <button id="loadMoreBtn" class="btn btn-outline btn-sm" type="button" hidden>显示更多物品</button>
+        </div>
+      </div>
+
+      <aside class="apply-panel" id="applyPanel" aria-labelledby="applyTitle">
+        <div class="apply-head">
+          <span class="panel-kicker">NEW REQUEST / 新建预定</span>
+          <h2 class="panel-title" id="applyTitle">提交物流申请</h2>
+          <p class="panel-subtitle">三段式填写，提交后可在“我的申请”追踪进度。</p>
+        </div>
+
+        <form id="applyForm" class="apply-form" novalidate>
+          <fieldset class="form-section">
+            <legend><span class="step-no">01</span>物品与需求</legend>
+            <div class="field-grid">
+              <div class="field">
+                <label for="gameId">游戏 ID</label>
+                <input id="gameId" class="input" name="gameId" type="text" maxlength="64" required placeholder="例如 Steve_123" autocomplete="username">
+              </div>
+              <div class="field">
+                <label for="quantity">申请数量</label>
+                <input id="quantity" class="input" name="quantity" type="number" min="1" max="999999" step="1" value="1" required inputmode="numeric">
+              </div>
+              <div class="field span-2">
+                <span class="field-label">已选物品</span>
+                <div id="selectedItem" class="selected-item empty" aria-live="polite">
+                  <span>尚未选择物品，请从左侧目录中点击一张物品卡片。</span>
+                </div>
+              </div>
+              <div class="field span-2">
+                <label for="requirement">需求描述</label>
+                <textarea id="requirement" class="textarea" name="requirement" rows="3" maxlength="2000" required placeholder="说明用途、交付要求或特别注意事项…"></textarea>
+                <span class="field-hint">请尽量写清楚用途与交付时机；描述不会被截断展示。</span>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-section">
+            <legend><span class="step-no">02</span>源位置</legend>
+            <div class="field-grid">
+              <div class="field">
+                <label for="sourceServer">服务器 ID</label>
+                <input id="sourceServer" class="input" name="sourceServer" type="text" maxlength="64" required list="serverOptions" placeholder="例如 survival" value="demo-server">
+              </div>
+              <div class="field">
+                <label for="sourceDimension">维度</label>
+                <select id="sourceDimension" class="select" name="sourceDimension" required>
+                  <option value="minecraft:overworld">主世界 · Overworld</option>
+                  <option value="minecraft:the_nether">下界 · Nether</option>
+                  <option value="minecraft:the_end">末地 · End</option>
+                </select>
+              </div>
+              <div class="field span-2">
+                <span class="field-label">容器坐标</span>
+                <div class="coord-grid">
+                  <input id="sourceX" class="input" name="sourceX" type="number" step="1" required placeholder="X" aria-label="源位置 X" value="100">
+                  <input id="sourceY" class="input" name="sourceY" type="number" step="1" required placeholder="Y" aria-label="源位置 Y" value="64">
+                  <input id="sourceZ" class="input" name="sourceZ" type="number" step="1" required placeholder="Z" aria-label="源位置 Z" value="100">
+                </div>
+              </div>
+              <div class="field span-2">
+                <label for="sourceContainer">容器类型</label>
+                <select id="sourceContainer" class="select" name="sourceContainer" required>
+                  <option value="chest" selected>箱子 · Chest</option>
+                  <option value="double_chest">大箱子 · Double Chest</option>
+                  <option value="barrel">木桶 · Barrel</option>
+                  <option value="shulker_box">潜影盒 · Shulker Box</option>
+                  <option value="hopper">漏斗 · Hopper</option>
+                </select>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-section">
+            <legend><span class="step-no">03</span>目标地点</legend>
+            <div class="field-grid">
+              <div class="field">
+                <label for="targetServer">服务器 ID</label>
+                <input id="targetServer" class="input" name="targetServer" type="text" maxlength="64" required list="serverOptions" placeholder="例如 survival" value="demo-server">
+              </div>
+              <div class="field">
+                <label for="targetDimension">维度</label>
+                <select id="targetDimension" class="select" name="targetDimension" required>
+                  <option value="minecraft:overworld">主世界 · Overworld</option>
+                  <option value="minecraft:the_nether">下界 · Nether</option>
+                  <option value="minecraft:the_end">末地 · End</option>
+                </select>
+              </div>
+              <div class="field span-2">
+                <span class="field-label">容器坐标</span>
+                <div class="coord-grid">
+                  <input id="targetX" class="input" name="targetX" type="number" step="1" required placeholder="X" aria-label="目标位置 X" value="200">
+                  <input id="targetY" class="input" name="targetY" type="number" step="1" required placeholder="Y" aria-label="目标位置 Y" value="70">
+                  <input id="targetZ" class="input" name="targetZ" type="number" step="1" required placeholder="Z" aria-label="目标位置 Z" value="200">
+                </div>
+              </div>
+              <div class="field">
+                <label for="targetContainer">容器类型</label>
+                <select id="targetContainer" class="select" name="targetContainer" required>
+                  <option value="chest" selected>箱子 · Chest</option>
+                  <option value="double_chest">大箱子 · Double Chest</option>
+                  <option value="barrel">木桶 · Barrel</option>
+                  <option value="shulker_box">潜影盒 · Shulker Box</option>
+                  <option value="hopper">漏斗 · Hopper</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="targetBlock">目标方块 <span class="muted">（可选）</span></label>
+                <input id="targetBlock" class="input" name="targetBlock" type="text" maxlength="128" placeholder="minecraft:chest">
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="form-submit-area">
+            <p class="form-footnote">
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M8 1.8 13.8 5v6L8 14.2 2.2 11V5L8 1.8Z" stroke="currentColor" stroke-width="1.1"/>
+                <path d="M8 6v3.2M8 11.2v.2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+              </svg>
+              提交即表示你确认坐标与容器信息准确。审批通过前可在“我的申请”中修改或取消。
+            </p>
+            <button id="submitApplication" class="btn btn-copper btn-block" type="submit">提交预定申请</button>
+            <p id="formMessage" class="form-message" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </aside>
+    </section>
+
+    <section class="container my-section" id="myApplications" aria-labelledby="myTitle">
+      <div class="section-heading">
+        <div>
+          <span class="panel-kicker">TRACKING / 申请追踪</span>
+          <h2 id="myTitle">我的申请</h2>
+          <p>按游戏 ID 查询你提交过的物流申请，点击详情查看时间线与可用操作。</p>
+        </div>
+        <div class="my-toolbar">
+          <input id="gameIdFilter" class="input" type="search" maxlength="64" placeholder="输入游戏 ID 查询" aria-label="按游戏 ID 查询申请">
+          <button id="refreshApplications" class="btn btn-outline" type="button">查询</button>
+        </div>
+      </div>
+
+      <div id="mySummary" class="my-summary" aria-live="polite"></div>
+      <div id="myList" class="application-list">
+        <div class="empty-state">
+          <span class="empty-icon" aria-hidden="true">⌕</span>
+          <strong>输入游戏 ID 开始查询</strong>
+          <p>提交申请后，系统会自动读取并显示该游戏 ID 下的申请记录。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="container process-strip" aria-label="物流流程说明">
+      <article class="process-step">
+        <span class="step-index">01 / SUBMIT</span>
+        <h3>提交申请</h3>
+        <p>选择物品并填写源容器与目标地点，系统会做基础校验。</p>
+      </article>
+      <article class="process-step">
+        <span class="step-index">02 / APPROVE</span>
+        <h3>等待审批</h3>
+        <p>管理员核验申请的物品、数量与位置，通过后进入执行队列。</p>
+      </article>
+      <article class="process-step">
+        <span class="step-index">03 / DELIVER</span>
+        <h3>执行配送</h3>
+        <p>游戏服代理接单并搬运物品，途中状态与异常都会记录。</p>
+      </article>
+      <article class="process-step">
+        <span class="step-index">04 / CONFIRM</span>
+        <h3>完成或回收</h3>
+        <p>送达确认后完成；出现异常时进入回收或差异处理流程。</p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="footer-brand"><i class="mini-cube" aria-hidden="true"></i>mcseo全物品物流系统 · 让每一格物品都有迹可循</span>
+      <span>物品目录数据由服务器同步 · 如有疑问请联系在线管理员</span>
+    </div>
+  </footer>
+
+  <div id="drawerRoot" hidden>
+    <div class="overlay" data-drawer-close></div>
+    <aside class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+      <div class="drawer-head">
+        <div>
+          <span class="drawer-kicker">APPLICATION DETAIL</span>
+          <h2 id="drawerTitle">申请详情</h2>
+          <p id="drawerSub" class="drawer-sub"></p>
+        </div>
+        <button class="icon-btn" type="button" data-drawer-close aria-label="关闭详情">✕</button>
+      </div>
+      <div id="drawerBody" class="drawer-body"></div>
+      <div id="drawerActions" class="drawer-actions"></div>
+    </aside>
+  </div>
+
+  <div id="modalRoot"></div>
+  <div id="toastStack" class="toast-stack" aria-live="polite" aria-atomic="false"></div>
+
+  <datalist id="serverOptions">
+    <option value="demo-server"></option>
+    <option value="survival"></option>
+    <option value="creative"></option>
+    <option value="main"></option>
+  </datalist>
+
+  <script src="/assets/app.js" defer></script>
+</body>
+</html>

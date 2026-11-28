@@ -1,0 +1,21 @@
+[Unit]
+Description=Minecraft Logistics API
+After=network.target logistics-queue.service
+Wants=logistics-queue.service
+
+[Service]
+Type=simple
+User=mclogistics
+Group=mclogistics
+WorkingDirectory=/opt/mc-logistics/api
+EnvironmentFile=/etc/mc-logistics/api.env
+ExecStart=/opt/mc-logistics/api/Logistics.Api
+Restart=always
+RestartSec=3
+TimeoutStopSec=20
+LimitNOFILE=65535
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
